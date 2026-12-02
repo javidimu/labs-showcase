@@ -1,99 +1,98 @@
-# Labs · proyectos en exploración
+# Labs: prototipos de investigación
 
-![Estado](https://img.shields.io/badge/estado-recién%20empezados-d29922) ![Código](https://img.shields.io/badge/código-privado-lightgrey)
+![Estado](https://img.shields.io/badge/estado-fase%20exploratoria-d29922) ![Código](https://img.shields.io/badge/código-privado-lightgrey)
 
-> Prototipos rápidos de diciembre de 2026: una idea, unos días de trabajo y un veredicto con números. Si alguno se consolida, tendrá su propio showcase.
+Prototipos desarrollados en diciembre de 2026 para evaluar la viabilidad técnica de una idea en pocos días, con resultados cuantitativos. Los que se consoliden tendrán su propio repositorio de presentación.
 
-| Proyecto | Qué es | Estado |
+| Proyecto | Descripción | Estado |
 |---|---|---|
-| [📡 Antena evolutiva](#-antena-evolutiva--dejé-que-la-evolución-diseñara-una-antena) | Algoritmo genético que diseña antenas de hilo sobre el simulador NEC2 | 🧪 Prototipo funcional |
-| [🔎 Pico](#-pico--asistente-de-escritorio-que-explica-lo-que-ves) | Selecciona una zona de la pantalla y una IA te la explica | 🧪 Prototipo, falta probarlo con API real |
-| [🍽️ Calorías on-device](#️-calorías-on-device--estudio-de-viabilidad) | Estimar las calorías de un plato con una foto, en el móvil | 🧪 Estudio de viabilidad terminado |
+| [Antena evolutiva](#antena-evolutiva-diseño-de-antenas-mediante-algoritmos-genéticos) | Algoritmo genético que diseña antenas de hilo sobre el simulador NEC2 | Prototipo funcional |
+| [Pico](#pico-asistente-de-escritorio-para-explicar-contenido-en-pantalla) | Asistente que explica mediante IA una zona seleccionada de la pantalla | Prototipo; pendiente de validar con APIs reales |
+| [Estimación calórica en el dispositivo](#estimación-calórica-en-el-dispositivo-estudio-de-viabilidad) | Estimación de calorías de un plato a partir de una fotografía, en el móvil | Estudio de viabilidad concluido |
 
 ---
 
-## 📡 Antena evolutiva · dejé que la evolución diseñara una antena
+## Antena evolutiva: diseño de antenas mediante algoritmos genéticos
 
-Inspirado en la antena evolutiva ST5 de la NASA: un **algoritmo genético** dobla un hilo de cobre en 8 tramos dentro de un cubo de **6 cm** y lo evalúa con el simulador electromagnético **NEC2** hasta encontrar una antena que funcione en la banda ISM de **868 MHz**.
+Inspirado en la antena evolutiva ST5 de la NASA. Un **algoritmo genético** dobla un hilo de cobre en 8 tramos dentro de un cubo de **6 cm**. Cada diseño se evalúa con el simulador electromagnético **NEC2**, hasta obtener una antena funcional en la banda ISM de **868 MHz**.
 
 ![Evolución de la antena](assets/antena_evolucion.gif)
 
-**Resultados (simulación NEC2, sin medir todavía en laboratorio):**
+**Resultados (simulación NEC2; pendiente de medición en laboratorio):**
 
-| | **Evolucionada** | Monopolo λ/4 clásico | Hilo recto de 6 cm |
+| | **Evolucionada** | Monopolo λ/4 de referencia | Hilo recto de 6 cm |
 |---|---|---|---|
-| ¿Cabe en el cubo de 6 cm? | ✅ sí | ❌ no (81 mm) | ✅ sí |
+| Cabe en el cubo de 6 cm | Sí | No (81 mm) | Sí |
 | Altura | **59,4 mm** | 81,3 mm | 60,0 mm |
-| ROE en 868 MHz | **1,75** | 1,39 | 18,09 |
+| ROE a 868 MHz | **1,75** | 1,39 | 18,09 |
 | Ancho de banda con ROE < 2 | **10,1 %** | 13,1 % | 0 % |
 | Ganancia realizada (0–30°) | **4,15 dBi** | 4,45 dBi | −2,61 dBi |
 
-En resumen: **casi el rendimiento de un monopolo de un cuarto de onda en un 27 % menos de altura**, donde un hilo recto del mismo tamaño ni siquiera sirve.
+La antena evolucionada ofrece **prestaciones cercanas a las de un monopolo de cuarto de onda con un 27 % menos de altura**. Un hilo recto de las mismas dimensiones no resulta utilizable.
 
 ![Comparativa](assets/antena_comparativa.png)
 
-El programa también exporta un **plano 1:1 en PDF/SVG** para doblar el hilo, un STL de soporte y un análisis de robustez frente a errores de fabricación.
+El programa genera además un **plano a escala 1:1 en PDF/SVG** para el doblado del hilo, un STL del soporte y un análisis de sensibilidad frente a tolerancias de fabricación.
 
-*Stack:* Python, PyNEC (NEC2), NumPy, matplotlib y ffmpeg. Ejecución completa en unos 4 minutos con 24 núcleos.
-
----
-
-## 🔎 Pico · asistente de escritorio que explica lo que ves
-
-Pulsas **Ctrl+Alt+Espacio**, arrastras sobre cualquier zona de la pantalla y una ventanita siempre encima te la explica en streaming, con bloques de código que se copian con un clic.
-
-![Demo de Pico](assets/pico_demo.gif)
-
-<sub>GIF renderizado con la ventana real de Pico sobre un escritorio sintético y una respuesta simulada.</sub>
-
-- Varios proveedores: Anthropic, Gemini y NVIDIA. Las claves se guardan en el almacén seguro de Windows.
-- **Apps excluidas**: si un gestor de contraseñas está en primer plano, Pico se niega a capturar, y si está de fondo, sale tapado en negro.
-- Compatible con monitores de distinto DPI, conversación de seguimiento y arranque con Windows.
-
-*Resultados:* 5 bloques completos, **46 tests en verde** y un `.exe` que pasa su autoprueba. *Pendiente:* probarlo contra las APIs reales.
-
-*Stack:* Python, PySide6, keyring, PyInstaller y pytest.
+**Stack:** Python, PyNEC (NEC2), NumPy, matplotlib y ffmpeg. Una ejecución completa tarda unos 4 minutos en 24 núcleos.
 
 ---
 
-## 🍽️ Calorías on-device · estudio de viabilidad
+## Pico: asistente de escritorio para explicar contenido en pantalla
 
-¿Se puede estimar con una foto las calorías de un plato **dentro del móvil**, sin enviarla a la nube? Investigué y construí un prototipo para responder con datos.
+Con **Ctrl+Alt+Espacio** se selecciona cualquier zona de la pantalla. Una ventana flotante muestra la explicación generada por IA en streaming, con bloques de código copiables.
 
-**Medido en Nutrition5k:**
+![Demostración de Pico](assets/pico_demo.gif)
+
+<sub>Animación generada con la ventana real de Pico sobre un escritorio sintético y una respuesta simulada.</sub>
+
+- Admite varios proveedores (Anthropic, Gemini y NVIDIA). Las claves se guardan en el almacén seguro de credenciales de Windows.
+- **Protección de aplicaciones sensibles**:
+  - Si un gestor de contraseñas está en primer plano, Pico no captura la pantalla.
+  - Si está en segundo plano, su ventana se oculta en la captura.
+- Admite monitores con distinto DPI, conversaciones de seguimiento e inicio automático con Windows.
+
+**Resultados:** 5 bloques funcionales completos, **46 tests superados** y un ejecutable `.exe` que supera su autoprueba. Falta validarlo con las APIs reales.
+
+**Stack:** Python, PySide6, keyring, PyInstaller y pytest.
+
+---
+
+## Estimación calórica en el dispositivo: estudio de viabilidad
+
+El estudio responde a una pregunta: ¿se pueden estimar con precisión suficiente las calorías de un plato a partir de una fotografía, **procesándola íntegramente en el móvil** y sin enviarla a la nube? Para responderla con datos, construí un prototipo.
+
+**Evaluación sobre Nutrition5k:**
 
 | Método | Error medio (kcal) | Platos con error < 30 % |
 |---|---|---|
-| Predecir siempre la media | 167,5 | 27 % |
-| **Mi mejor pipeline on-device** (segmentación + kNN con CLIP) | **76,4** | **55 %** |
-| El mismo, usando un tenedor del usuario como escala | 87,2 | 50 % |
+| Referencia: predecir siempre la media | 167,5 | 27 % |
+| **Mejor pipeline en el dispositivo** (segmentación + kNN con CLIP) | **76,4** | **55 %** |
+| El mismo pipeline, usando un cubierto del usuario como escala | 87,2 | 50 % |
 
 - Segmentador propio (LRASPP-MobileNetV3, **3,2 M de parámetros**) con un **IoU de 0,921** en FoodSeg103.
-- El eslabón débil es el cubierto que da la escala: un detector estándar solo encuentra el **43 %**.
-- **Veredicto:** cabe en un móvil y el error (~30 %) es comparable al de una persona "a ojo", pero no basta para contar calorías con rigor. **Recomendación: un modelo híbrido** (móvil primero, nube si la confianza es baja).
+- El punto débil es el objeto de referencia para la escala: un detector estándar solo localiza el cubierto en el **43 %** de los casos.
+- **Conclusión:** el modelo cabe en un móvil y su error, en torno al 30 %, es comparable a la estimación visual de una persona, pero no basta para un recuento calórico riguroso. **Recomendación: una arquitectura híbrida** que procese en el dispositivo y recurra a la nube cuando la confianza sea baja.
 
-*Stack:* Python, PyTorch, ONNX, YOLO11, CLIP y Depth Anything V2.
+**Stack:** Python, PyTorch, ONNX, YOLO11, CLIP y Depth Anything V2.
 
 ---
 
-## Estado actual
+## Estado
 
-🧪 **Recién empezados.** Son exploraciones rápidas para decidir en qué invertir más tiempo.
+**Fase exploratoria.** Estos prototipos sirven para decidir en qué líneas invertir más tiempo de desarrollo.
 
 ## ¿Por qué no está el código?
 
-Es un proyecto propio, en desarrollo o con posibilidades comerciales, así que el repositorio de código es privado.
-Este repo es solo un **escaparate**: qué hace, cómo está construido y qué resultados ha dado.
+El código fuente de estos proyectos es privado. Este repositorio documenta su funcionamiento, su arquitectura y los resultados obtenidos.
 
-Estoy abierto a **colaborar, licenciarlo o hacer una demo en directo**.
+Bajo petición, puedo hacer una demostración técnica o estudiar colaboraciones y licencias.
 
 ## Contacto
 
-Si te interesa este proyecto o algo parecido, escríbeme:
-
-- ✉️ **frjadimu06@gmail.com**
-- 💼 [LinkedIn · Francisco Javier Díaz Muñoz](https://www.linkedin.com/in/francisco-javier-d%C3%ADaz-mu%C3%B1oz-183b7a363/)
+- Correo: [frjadimu06@gmail.com](mailto:frjadimu06@gmail.com)
+- LinkedIn: [Francisco Javier Díaz Muñoz](https://www.linkedin.com/in/francisco-javier-d%C3%ADaz-mu%C3%B1oz-183b7a363/)
 
 ---
 
-<sub>Parte de mi portfolio → [github.com/javidimu](https://github.com/javidimu)</sub>
+<sub>Portfolio: [github.com/javidimu](https://github.com/javidimu)</sub>
